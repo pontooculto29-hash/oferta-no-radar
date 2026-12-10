@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #151515;
+  --color-brand-yellow: #facc15;
+  --color-brand-white: #ffffff;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), var(--font-montserrat), sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #151515;
+  background-image:
+    radial-gradient(circle at 8% -10%, rgba(250, 204, 21, 0.1), transparent 34rem),
+    radial-gradient(circle at 100% 8%, rgba(250, 204, 21, 0.055), transparent 30rem);
+  background-repeat: no-repeat;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #facc15;
+  color: #151515;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.radar-sweep {
+  animation: radar-sweep 14s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.animate-rise {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .radar-sweep,
+  .animate-rise {
+    animation: none;
+  }
+}
